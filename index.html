@@ -401,6 +401,308 @@
     .badge:hover::before {
       background: #8eaf39;
     }
+    
+/* SELECTED WORKS */
+
+.works-section {
+  padding: 100px 0 120px;
+  border-top: 1px solid var(--line);
+}
+
+.works-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 65px;
+  gap: 30px;
+}
+
+.works-title {
+  font-size: clamp(48px, 8vw, 100px);
+  line-height: .95;
+  letter-spacing: -.085em;
+  font-weight: 700;
+}
+
+.works-title span {
+  color: #a3a49b;
+}
+
+.works-description {
+  max-width: 260px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+  padding-bottom: 5px;
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 35px;
+  row-gap: 65px;
+}
+
+.work-card {
+  min-width: 0;
+}
+
+.work-card:nth-child(even) {
+  margin-top: 90px;
+}
+
+.work-image {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1.35 / 1;
+  background: #e8e7df;
+  margin-bottom: 23px;
+  isolation: isolate;
+}
+
+.work-image::after {
+  content: "VIEW PROJECT ↗";
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  padding: 13px 18px;
+  background: var(--accent);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1px;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: .35s ease;
+}
+
+.work-image:hover::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.work-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+.work-image:hover img {
+  transform: scale(1.045);
+}
+
+/* Placeholder styles */
+
+.work-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform .7s ease;
+}
+
+.work-image:hover .work-placeholder {
+  transform: scale(1.035);
+}
+
+.placeholder-one {
+  background: #d9dfd3;
+}
+
+.placeholder-two {
+  background: #e7dcd1;
+}
+
+.placeholder-three {
+  background: #d9dce2;
+}
+
+.placeholder-four {
+  background: #423c3c;
+}
+
+.placeholder-five {
+  background: #e5e3d8;
+}
+
+.placeholder-text {
+  text-align: center;
+  font-size: clamp(25px, 4vw, 52px);
+  font-weight: 800;
+  letter-spacing: -.08em;
+  line-height: 1;
+  color: #29342b;
+  position: relative;
+  z-index: 1;
+}
+
+.placeholder-two .placeholder-text {
+  color: #493a33;
+}
+
+.placeholder-three .placeholder-text {
+  color: #28374b;
+}
+
+.placeholder-four .placeholder-text {
+  color: #f1ede4;
+}
+
+.placeholder-five .placeholder-text {
+  color: #423c3c;
+}
+
+.placeholder-caption {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 400;
+  opacity: .65;
+}
+
+.work-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 13px;
+  gap: 10px;
+}
+
+.work-category {
+  font-family: var(--mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+}
+
+.work-year {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: #999a91;
+}
+
+.work-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.work-info h3 {
+  font-size: clamp(19px, 2.2vw, 26px);
+  letter-spacing: -1.2px;
+  font-weight: 700;
+}
+
+.work-link {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  flex-shrink: 0;
+  transition: .3s ease;
+}
+
+.work-card:hover .work-link {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: rotate(45deg);
+}
+
+.work-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 10px;
+  line-height: 1.7;
+}
+
+.works-footer {
+  margin-top: 75px;
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.works-footer p {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: .5px;
+}
+
+.works-footer a {
+  font-size: 12px;
+  font-weight: 700;
+  border-bottom: 1px solid var(--text);
+  padding-bottom: 5px;
+}
+
+@media (max-width: 768px) {
+  .works-section {
+    padding: 75px 0 90px;
+  }
+
+  .works-header {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 45px;
+  }
+
+  .works-grid {
+    column-gap: 18px;
+    row-gap: 45px;
+  }
+
+  .work-card:nth-child(even) {
+    margin-top: 55px;
+  }
+
+  .work-info h3 {
+    font-size: 18px;
+  }
+
+  .work-image {
+    aspect-ratio: 1 / 1.05;
+  }
+}
+
+@media (max-width: 480px) {
+  .works-grid {
+    grid-template-columns: 1fr;
+    row-gap: 40px;
+  }
+
+  .work-card:nth-child(even) {
+    margin-top: 0;
+  }
+
+  .work-image {
+    aspect-ratio: 1.25 / 1;
+  }
+
+  .works-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 
     /* CONTACT */
 
@@ -882,6 +1184,291 @@
       </div>
 
     </section>
+    
+<!-- SELECTED WORKS -->
+
+<section class="works-section" id="works">
+
+  <div class="container">
+
+    <div class="works-header reveal">
+
+      <div>
+        <div class="section-label">03 / SELECTED WORK</div>
+
+        <h2 class="works-title">
+          A FEW THINGS<br>
+          <span>MADE REAL.</span>
+        </h2>
+      </div>
+
+      <p class="works-description">
+        A selection of digital experiences, interfaces
+        and websites shaped by curiosity, strategy
+        and a little creative obsession.
+      </p>
+
+    </div>
+
+
+    <div class="works-grid">
+
+
+      <!-- PROJECT 01 -->
+
+      <article class="work-card reveal">
+
+        <a
+          href="https://www.behance.net/gallery/171134557/UXUI-design-for-consulting-company"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="work-image"
+        >
+
+          <!-- Replace placeholder with project screenshot -->
+          <div class="work-placeholder placeholder-one">
+            <div class="placeholder-text">
+              CONSULTING
+              <span class="placeholder-caption">
+                Digital experience / UX UI
+              </span>
+            </div>
+          </div>
+
+        </a>
+
+        <div class="work-meta">
+          <span class="work-category">UX/UI DESIGN · BEHANCE</span>
+          <span class="work-year">01 / 05</span>
+        </div>
+
+        <div class="work-info">
+          <h3>Consulting Company</h3>
+
+          <a
+            href="https://www.behance.net/gallery/171134557/UXUI-design-for-consulting-company"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="work-link"
+            aria-label="View Consulting Company project"
+          >↗</a>
+        </div>
+
+        <p class="work-note">
+          UX/UI design for a consulting company.
+        </p>
+
+      </article>
+
+
+      <!-- PROJECT 02 -->
+
+      <article class="work-card reveal">
+
+        <a
+          href="https://www.behance.net/gallery/190575701/Landing-page-redesign-UXUI"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="work-image"
+        >
+
+          <div class="work-placeholder placeholder-two">
+            <div class="placeholder-text">
+              THE NEW<br>LOOK.
+              <span class="placeholder-caption">
+                Landing page / Redesign
+              </span>
+            </div>
+          </div>
+
+        </a>
+
+        <div class="work-meta">
+          <span class="work-category">UX/UI DESIGN · BEHANCE</span>
+          <span class="work-year">02 / 05</span>
+        </div>
+
+        <div class="work-info">
+          <h3>Landing Page Redesign</h3>
+
+          <a
+            href="https://www.behance.net/gallery/190575701/Landing-page-redesign-UXUI"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="work-link"
+            aria-label="View Landing Page Redesign project"
+          >↗</a>
+        </div>
+
+        <p class="work-note">
+          A fresh digital direction through thoughtful UX/UI.
+        </p>
+
+      </article>
+
+
+      <!-- PROJECT 03 -->
+
+      <article class="work-card reveal">
+
+        <a
+          href="https://www.behance.net/gallery/187230045/UX-RESEARCH-Real-estate-website-Case-study"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="work-image"
+        >
+
+          <div class="work-placeholder placeholder-three">
+            <div class="placeholder-text">
+              FIND<br>YOUR SPACE.
+              <span class="placeholder-caption">
+                Real estate / UX research
+              </span>
+            </div>
+          </div>
+
+        </a>
+
+        <div class="work-meta">
+          <span class="work-category">UX RESEARCH · BEHANCE</span>
+          <span class="work-year">03 / 05</span>
+        </div>
+
+        <div class="work-info">
+          <h3>Real Estate Experience</h3>
+
+          <a
+            href="https://www.behance.net/gallery/187230045/UX-RESEARCH-Real-estate-website-Case-study"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="work-link"
+            aria-label="View Real Estate project"
+          >↗</a>
+        </div>
+
+        <p class="work-note">
+          Research-driven website concept and user experience.
+        </p>
+
+      </article>
+
+
+      <!-- PROJECT 04 -->
+
+      <article class="work-card reveal">
+
+        <a
+          href="https://melanya-mnacakanyan-aiwhjqej.myshopify.com/?_cd=fcd0f48b368fe8ab3efec3cf8c5a13633ebf9eea517e90ed8f588bee9ddb5224&_uid=111441248504&pb=0"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="work-image"
+        >
+
+          <div class="work-placeholder placeholder-four">
+            <div class="placeholder-text">
+              MELANYA
+              <span class="placeholder-caption">
+                Jewelry / Shopify experience
+              </span>
+            </div>
+          </div>
+
+        </a>
+
+        <div class="work-meta">
+          <span class="work-category">SHOPIFY · E-COMMERCE</span>
+          <span class="work-year">04 / 05</span>
+        </div>
+
+        <div class="work-info">
+          <h3>Melanya Jewelry</h3>
+
+          <a
+            href="https://melanya-mnacakanyan-aiwhjqej.myshopify.com/?_cd=fcd0f48b368fe8ab3efec3cf8c5a13633ebf9eea517e90ed8f588bee9ddb5224&_uid=111441248504&pb=0"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="work-link"
+            aria-label="Visit Melanya Jewelry"
+          >↗</a>
+        </div>
+
+        <p class="work-note">
+          A premium jewelry store with a refined visual identity
+          and custom Shopify experience.
+        </p>
+
+      </article>
+
+
+      <!-- PROJECT 05 -->
+
+      <article class="work-card reveal">
+
+        <a
+          href="https://melanya-mnacakanyan-aiwhjqej.myshopify.com/pages/landing-page?view=landing"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="work-image"
+        >
+
+          <div class="work-placeholder placeholder-five">
+            <div class="placeholder-text">
+              PEARLS<br>& DETAILS.
+              <span class="placeholder-caption">
+                Editorial / Landing page
+              </span>
+            </div>
+          </div>
+
+        </a>
+
+        <div class="work-meta">
+          <span class="work-category">SHOPIFY · CUSTOM DESIGN</span>
+          <span class="work-year">05 / 05</span>
+        </div>
+
+        <div class="work-info">
+          <h3>Jewelry Editorial Landing</h3>
+
+          <a
+            href="https://melanya-mnacakanyan-aiwhjqej.myshopify.com/pages/landing-page?view=landing"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="work-link"
+            aria-label="View Jewelry Landing Page"
+          >↗</a>
+        </div>
+
+        <p class="work-note">
+          A custom-designed editorial landing page
+          built with Shopify Liquid.
+        </p>
+
+      </article>
+
+
+    </div>
+
+
+    <div class="works-footer">
+
+      <p>MORE IDEAS. MORE EXPERIMENTS. ALWAYS CREATING.</p>
+
+      <a
+        href="https://www.behance.net/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Explore Behance ↗
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+    
 
 
     <!-- CONTACT -->
