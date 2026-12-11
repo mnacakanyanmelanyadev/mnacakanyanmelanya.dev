@@ -2096,52 +2096,84 @@ button:focus-visible,
   }
 }
   
-/* HERO PORTRAIT */
 
-.hero-bottom {
-  align-items: flex-end;
-  gap: 40px;
+/* =================================
+   HERO TITLE + PHOTO LAYOUT
+================================= */
+
+.hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: center;
+  gap: 35px;
+  width: 100%;
+}
+
+.hero-heading {
+  min-width: 0;
+}
+
+.hero-heading h1 {
+  max-width: none;
+  width: 100%;
 }
 
 .hero-photo-area {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 20px;
-  flex-shrink: 0;
+  width: 100%;
+  max-width: 300px;
+  justify-self: end;
+  align-self: center;
 }
 
 .hero-photo {
-  width: 260px;
-  height: 320px;
-  object-fit: cover;
   display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  height: auto;
+  object-fit: cover;
+  object-position: center;
   border-radius: 3px;
 }
 
-@media (max-width: 768px) {
-  .hero-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 30px;
+/* TABLET */
+
+@media (max-width: 900px) {
+  .hero-main {
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 22px;
   }
 
   .hero-photo-area {
-    width: 100%;
-    align-items: flex-start;
-  }
-
-  .hero-photo {
-    width: min(100%, 280px);
-    height: 340px;
+    max-width: 240px;
   }
 }
 
-@media (max-width: 480px) {
-  .hero-photo {
-    width: 100%;
-    max-width: 260px;
-    height: 320px;
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .hero-main {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .hero-heading h1 {
+    font-size: clamp(48px, 12vw, 75px);
+  }
+
+  .hero-photo-area {
+    width: 65%;
+    max-width: 250px;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero-heading h1 {
+    font-size: 46px;
+  }
+
+  .hero-photo-area {
+    width: 75%;
   }
 }
 
@@ -2209,11 +2241,26 @@ button:focus-visible,
   </div>
 
 
-  <h1>
-    DIGITAL<br>
-    DESIGN<span class="outline">ER</span><br>
-    & <span class="accent-word">BUILDER.</span>
-  </h1>
+  
+<div class="hero-main">
+
+  <div class="hero-heading">
+    <h1>
+      DIGITAL<br>
+      DESIGN<span class="outline">ER</span><br>
+      & <span class="accent-word">BUILDER.</span>
+    </h1>
+  </div>
+
+  <div class="hero-photo-area">
+    <img
+      src="profile.jpg"
+      alt="Melanya Mnatsakanyan"
+      class="hero-photo"
+    >
+  </div>
+
+</div>
 
 
  
