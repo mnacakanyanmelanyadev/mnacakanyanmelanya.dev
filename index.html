@@ -2096,6 +2096,56 @@ button:focus-visible,
   }
 }
 </style>
+  
+/* HERO PORTRAIT */
+
+.hero-bottom {
+  align-items: flex-end;
+  gap: 40px;
+}
+
+.hero-photo-area {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.hero-photo {
+  width: 260px;
+  height: 320px;
+  object-fit: cover;
+  display: block;
+  border-radius: 3px;
+}
+
+@media (max-width: 768px) {
+  .hero-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+  }
+
+  .hero-photo-area {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .hero-photo {
+    width: min(100%, 280px);
+    height: 340px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-photo {
+    width: 100%;
+    max-width: 260px;
+    height: 320px;
+  }
+}
+
 
 </head>
 
@@ -2164,13 +2214,22 @@ button:focus-visible,
   </h1>
 
 
-  <div class="hero-bottom">
+ 
+<div class="hero-bottom">
 
-    <p class="hero-description">
-      I turn ambitious ideas into
-      <strong>beautiful digital experiences.</strong>
-      From the first pixel to the final line of code.
-    </p>
+  <p class="hero-description">
+    I turn ambitious ideas into
+    <strong>beautiful digital experiences.</strong>
+    From the first pixel to the final line of code.
+  </p>
+
+  <div class="hero-photo-area">
+
+    <img
+      src="profile.jpg"
+      alt="Melanya Mnatsakanyan"
+      class="hero-photo"
+    >
 
     <a href="#about" class="hero-scroll">
       Scroll to explore
@@ -2178,6 +2237,9 @@ button:focus-visible,
     </a>
 
   </div>
+
+</div>
+
 
 </section>
 
